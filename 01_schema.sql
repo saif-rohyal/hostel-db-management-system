@@ -1,12 +1,6 @@
--- Hostel Management System (PostgreSQL)
--- First run once, while connected to the default database:
---   CREATE DATABASE hostel_db;
--- Then connect to hostel_db and run 01_schema.sql, 02_data.sql, 03_practice_questions.sql
+-- Hostel DataBase Management System
 
-DROP VIEW IF EXISTS vw_vacant_rooms, vw_fee_status;
-DROP TABLE IF EXISTS visitor_logs, visitors, complaints, payments, fees,
-     room_allocations, students, rooms, staff, hostels CASCADE;
-
+CREATE DATABASE hostel_db;
 CREATE TABLE hostels (
     hostel_id    SERIAL PRIMARY KEY,
     hostel_name  VARCHAR(100) NOT NULL UNIQUE,
@@ -108,7 +102,6 @@ CREATE TABLE visitor_logs (
     CHECK (exit_time >= entry_time)
 );
 
--- ===== Advanced PostgreSQL features =====
 
 -- Indexes (the partial one allows only one active room per student)
 CREATE UNIQUE INDEX idx_one_active_allocation
