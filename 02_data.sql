@@ -1,14 +1,11 @@
--- Sample data (fictional). Run after 01_schema.sql
-BEGIN;
-
--- hostels: 4 rows
+-- hostels
 INSERT INTO hostels (hostel_name, location, total_rooms) VALUES
 ('Iqbal Hall', 'North Campus', 25),
 ('Jinnah Hall', 'East Campus', 25),
 ('Fatima Hall', 'South Campus', 25),
 ('Ayesha Hall', 'West Campus', 25);
 
--- staff: 16 rows
+-- staff:
 INSERT INTO staff (staff_name, designation, phone, salary, hostel_id) VALUES
 ('Umar Ali', 'Warden', '0330-2215279', 85000, 1),
 ('Shahzaib Ahmed', 'Assistant Warden', '0329-1973060', 60000, 1),
@@ -32,7 +29,7 @@ UPDATE hostels SET warden_id = 5 WHERE hostel_id = 2;
 UPDATE hostels SET warden_id = 9 WHERE hostel_id = 3;
 UPDATE hostels SET warden_id = 13 WHERE hostel_id = 4;
 
--- rooms: 100 rows
+-- rooms:
 INSERT INTO rooms (hostel_id, room_number, room_type, capacity, monthly_rent) VALUES
 (1, 'A-101', 'Deluxe', 3, 10500),
 (1, 'A-102', 'Standard', 3, 5500),
@@ -135,7 +132,7 @@ INSERT INTO rooms (hostel_id, room_number, room_type, capacity, monthly_rent) VA
 (4, 'D-124', 'Standard', 4, 5000),
 (4, 'D-125', 'AC', 2, 7500);
 
--- students: 200 rows
+-- students:
 INSERT INTO students (student_name, father_name, gender, phone, email, department, registration_no) VALUES
 ('Talha Ali', 'Shahzaib Ali', 'Male', '0342-1358976', 'talha1@student.example.edu', 'Business Administration', '2026-BBA-001'),
 ('Anum Akhtar', 'Bilal Akhtar', 'Female', '0333-4540702', 'anum2@student.example.edu', 'Computer Science', '2023-CS-002'),
@@ -338,7 +335,7 @@ INSERT INTO students (student_name, father_name, gender, phone, email, departmen
 ('Ali Malik', 'Hamza Malik', 'Male', '0324-2703087', 'ali199@student.example.edu', 'Information Technology', '2023-IT-199'),
 ('Amna Ali', 'Waqas Ali', 'Female', '0322-4498735', 'amna200@student.example.edu', 'Business Administration', '2024-BBA-200');
 
--- room_allocations: 200 rows
+-- room_allocations:
 INSERT INTO room_allocations (student_id, room_id, check_in_date, check_out_date, allocation_status) VALUES
 (1, 26, '2026-09-06', NULL, 'Active'),
 (2, 61, '2026-09-08', NULL, 'Active'),
@@ -541,7 +538,7 @@ INSERT INTO room_allocations (student_id, room_id, check_in_date, check_out_date
 (199, 12, '2026-08-21', NULL, 'Active'),
 (200, 65, '2026-08-31', NULL, 'Active');
 
--- fees: 772 rows
+-- fees:
 INSERT INTO fees (allocation_id, fee_month, total_amount, due_date) VALUES
 (1, '2026-09', 10000, '2026-09-10'),
 (1, '2026-10', 10000, '2026-10-10'),
@@ -1316,7 +1313,7 @@ INSERT INTO fees (allocation_id, fee_month, total_amount, due_date) VALUES
 (200, '2026-11', 5500, '2026-11-10'),
 (200, '2026-12', 5500, '2026-12-10');
 
--- payments: 605 rows
+-- payments:
 INSERT INTO payments (fee_id, payment_date, amount_paid, payment_method, transaction_reference) VALUES
 (2, '2026-10-17', 10000, 'Online', 'TXN-202610-00001'),
 (5, '2026-09-08', 2750, 'Online', 'TXN-202609-00002'),
@@ -1924,7 +1921,7 @@ INSERT INTO payments (fee_id, payment_date, amount_paid, payment_method, transac
 (771, '2026-11-18', 5500, 'Cash', NULL),
 (772, '2026-12-03', 5500, 'Online', 'TXN-202612-00605');
 
--- complaints: 80 rows
+-- complaints:
 INSERT INTO complaints (student_id, complaint_title, description, complaint_date, status) VALUES
 (5, 'Mess food quality', 'Mess food quality reported by the student.', '2026-09-12', 'Resolved'),
 (54, 'Power outage', 'Power outage reported by the student.', '2026-10-04', 'Resolved'),
@@ -2007,7 +2004,7 @@ INSERT INTO complaints (student_id, complaint_title, description, complaint_date
 (121, 'Washroom not clean', 'Washroom not clean reported by the student.', '2026-09-27', 'Resolved'),
 (145, 'Room door lock faulty', 'Room door lock faulty reported by the student.', '2026-11-12', 'In Progress');
 
--- visitors: 100 rows
+-- visitors:
 INSERT INTO visitors (visitor_name, cnic, phone, relationship) VALUES
 ('Hamza Khan', '33100-1007919-1', '0343-5414711', 'Brother'),
 ('Zain Ahmed', '33100-1015838-2', '0326-5032886', 'Friend'),
@@ -2110,7 +2107,7 @@ INSERT INTO visitors (visitor_name, cnic, phone, relationship) VALUES
 ('Bilal Qureshi', '33100-1783981-9', '0303-9321025', 'Uncle'),
 ('Umar Ahmed', '33100-1791900-0', '0304-6966612', 'Uncle');
 
--- visitor_logs: 200 rows
+-- visitor_logs:
 INSERT INTO visitor_logs (visitor_id, student_id, entry_time, exit_time, purpose) VALUES
 (1, 37, '2026-12-07 10:45:00', '2026-12-07 12:54:00', 'Medical check on student'),
 (2, 5, '2026-11-28 12:45:00', '2026-11-28 13:13:00', 'Family visit'),
@@ -2313,4 +2310,3 @@ INSERT INTO visitor_logs (visitor_id, student_id, entry_time, exit_time, purpose
 (27, 119, '2026-10-21 10:00:00', '2026-10-21 10:54:00', 'Medical check on student'),
 (22, 15, '2026-11-12 17:00:00', '2026-11-12 18:39:00', 'Medical check on student');
 
-COMMIT;
